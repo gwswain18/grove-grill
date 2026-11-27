@@ -1,16 +1,14 @@
 {
   "sections": [
     {
-      "id": "ribs",
       "title": "Ribs",
       "note": "The reason most folks walk in the door.",
-      "img": "images/ribs-bones.jpg",
-      "imgAlt": "Rib bones glazed with barbecue sauce",
       "items": [
         {
           "name": "4-Bone Ribs",
           "detail": "ribs only",
-          "price": 14.99
+          "price": 15.99,
+          "sub": false
         },
         {
           "name": "Platter with 2 sides and a drink",
@@ -25,7 +23,8 @@
         {
           "name": "Half Rack",
           "detail": "ribs only",
-          "price": 18.99
+          "price": 18.99,
+          "sub": false
         },
         {
           "name": "With 2 sides",
@@ -35,7 +34,8 @@
         {
           "name": "Full Rack",
           "detail": "ribs only",
-          "price": 31.99
+          "price": 31.99,
+          "sub": false
         },
         {
           "name": "With 2 sides",
@@ -45,7 +45,8 @@
         {
           "name": "Fried Ribs",
           "detail": "4 bones",
-          "price": 14.99
+          "price": 14.99,
+          "sub": false
         },
         {
           "name": "With 1 side and a drink",
@@ -55,20 +56,22 @@
         {
           "name": "Rib Tips",
           "detail": "with 1 side",
-          "price": 12.99
+          "price": 12.99,
+          "sub": false
         }
-      ]
+      ],
+      "id": "ribs",
+      "img": "images/ribs-bones.jpg",
+      "imgAlt": "Rib bones glazed with barbecue sauce"
     },
     {
-      "id": "bbq-plates",
       "title": "BBQ Plates",
-      "img": "images/chicken-plate.jpg",
-      "imgAlt": "Chicken leg quarter with mac and cheese and yellow rice",
       "items": [
         {
           "name": "Pork Steak",
           "detail": "single",
-          "price": 14.99
+          "price": 14.99,
+          "sub": false
         },
         {
           "name": "Plate with 1 side",
@@ -83,7 +86,8 @@
         {
           "name": "Chicken Leg Quarter",
           "detail": "single",
-          "price": 8.99
+          "price": 8.99,
+          "sub": false
         },
         {
           "name": "Plate with 2 sides",
@@ -93,31 +97,38 @@
         {
           "name": "Pork Steak + 2 Rib Bones",
           "detail": "2 sides and a drink",
-          "price": 24.99
+          "price": 24.99,
+          "sub": false
         },
         {
           "name": "Pork Steak + Chicken Leg Quarter",
           "detail": "2 sides and a drink",
-          "price": 22.99
+          "price": 22.99,
+          "sub": false
         },
         {
           "name": "Chicken Leg Quarter + 2 Rib Bones",
           "detail": "2 sides and a drink",
-          "price": 22.99
+          "price": 22.99,
+          "sub": false
         },
         {
           "name": "Pulled Pork by the Pound",
-          "price": 21
+          "price": 21,
+          "sub": false
         }
-      ]
+      ],
+      "id": "bbq-plates",
+      "img": "images/chicken-plate.jpg",
+      "imgAlt": "Chicken leg quarter with mac and cheese and yellow rice"
     },
     {
-      "id": "sandwiches",
       "title": "Sandwiches",
       "items": [
         {
           "name": "Rib Sandwich",
-          "price": 14.99
+          "price": 14.99,
+          "sub": false
         },
         {
           "name": "Combo with 1 side and a drink",
@@ -127,11 +138,13 @@
         {
           "name": "Pork Steak Sandwich",
           "detail": "with 1 side",
-          "price": 15.99
+          "price": 15.99,
+          "sub": false
         },
         {
           "name": "Pulled Pork Sandwich",
-          "price": 11.99
+          "price": 11.99,
+          "sub": false
         },
         {
           "name": "With 1 side",
@@ -140,44 +153,48 @@
         },
         {
           "name": "Pulled Chicken Sandwich",
-          "price": 10.99
+          "price": 10.99,
+          "sub": false
         },
         {
           "name": "Combo with 1 side and a drink",
           "price": 16.99,
           "sub": true
         }
-      ]
+      ],
+      "id": "sandwiches"
     },
     {
-      "id": "seafood",
       "title": "Seafood",
-      "img": "images/catfish-shrimp-rings.jpg",
-      "imgAlt": "Fried catfish and shrimp with onion rings",
       "items": [
         {
           "name": "2 Catfish",
           "detail": "1 side and a drink",
-          "price": 18.99
+          "price": 18.99,
+          "sub": false
         },
         {
           "name": "2 Catfish + 6 Shrimp",
           "detail": "1 side and a drink",
-          "price": 23
+          "price": 23,
+          "sub": false
         },
         {
           "name": "Catfish + 4 Wings",
           "detail": "1 side and a drink",
-          "price": 21.99
+          "price": 21.99,
+          "sub": false
         },
         {
           "name": "10 Fried Shrimp",
           "detail": "1 side and a drink",
-          "price": 16.99
+          "price": 16.99,
+          "sub": false
         },
         {
           "name": "Catfish Po' Boy",
-          "price": 14.99
+          "price": 14.99,
+          "sub": false
         },
         {
           "name": "With fries and a drink",
@@ -191,7 +208,8 @@
         },
         {
           "name": "Shrimp Po' Boy",
-          "price": 13.99
+          "price": 13.99,
+          "sub": false
         },
         {
           "name": "With fries and a drink",
@@ -206,25 +224,27 @@
         {
           "name": "Extra Catfish",
           "detail": "1 piece",
-          "price": 8.99
+          "price": 8.99,
+          "sub": false
         },
         {
           "name": "Extra Shrimp",
           "detail": "6",
-          "price": 8.99
+          "price": 8.99,
+          "sub": false
         }
-      ]
+      ],
+      "id": "seafood",
+      "img": "images/catfish-shrimp-rings.jpg",
+      "imgAlt": "Fried catfish and shrimp with onion rings"
     },
     {
-      "id": "wings",
       "title": "Wings & Chicken Strips",
-      "nav": "Wings",
-      "img": "images/wings-fries.jpg",
-      "imgAlt": "Sauced wings with seasoned fries",
       "items": [
         {
           "name": "5 Wings",
-          "price": 9.99
+          "price": 9.99,
+          "sub": false
         },
         {
           "name": "All flats",
@@ -233,7 +253,8 @@
         },
         {
           "name": "10 Wings",
-          "price": 15.99
+          "price": 15.99,
+          "sub": false
         },
         {
           "name": "All flats",
@@ -242,7 +263,8 @@
         },
         {
           "name": "3 Chicken Strips",
-          "price": 10.99
+          "price": 10.99,
+          "sub": false
         },
         {
           "name": "Combo with fries and a drink",
@@ -251,7 +273,8 @@
         },
         {
           "name": "5 Chicken Strips",
-          "price": 13.99
+          "price": 13.99,
+          "sub": false
         },
         {
           "name": "Combo with fries and a drink",
@@ -268,18 +291,20 @@
         "Lemon Pepper",
         "Raspberry Heat"
       ],
-      "footnote": "Extra Raspberry Heat sauce or blue cheese: 50¢ each."
+      "footnote": "Extra Raspberry Heat sauce or blue cheese: 50¢ each.",
+      "id": "wings",
+      "nav": "Wings",
+      "img": "images/wings-fries.jpg",
+      "imgAlt": "Sauced wings with seasoned fries"
     },
     {
-      "id": "burgers",
       "title": "Burgers",
-      "img": "images/burger.jpg",
-      "imgAlt": "Cheeseburger with lettuce, tomato and pickles",
       "items": [
         {
           "name": "Standard Double Burger",
           "detail": "two 4 oz patties",
-          "price": 12.99
+          "price": 12.99,
+          "sub": false
         },
         {
           "name": "Combo with fries and a drink",
@@ -294,7 +319,8 @@
         {
           "name": "Brisket Blend Burger",
           "detail": "8 oz",
-          "price": 14.99
+          "price": 14.99,
+          "sub": false
         },
         {
           "name": "Combo with fries",
@@ -309,7 +335,8 @@
         {
           "name": "Monster Burger",
           "detail": "two 8 oz brisket blend patties",
-          "price": 18.99
+          "price": 18.99,
+          "sub": false
         },
         {
           "name": "Combo with fries and a drink",
@@ -321,28 +348,31 @@
           "price": 21.99,
           "sub": true
         }
-      ]
+      ],
+      "id": "burgers",
+      "img": "images/burger.jpg",
+      "imgAlt": "Cheeseburger with lettuce, tomato and pickles"
     },
     {
-      "id": "starters",
       "title": "Starters",
-      "img": "images/fried-pickles.jpg",
-      "imgAlt": "Fried pickle spears",
       "items": [
         {
           "name": "Fried Pickle Spears",
           "detail": "5",
-          "price": 8
+          "price": 8,
+          "sub": false
         },
         {
           "name": "Mozzarella Sticks",
           "detail": "6",
-          "price": 8
+          "price": 8,
+          "sub": false
         },
         {
           "name": "Empanadas",
           "detail": "3",
-          "price": 12
+          "price": 12,
+          "sub": false
         },
         {
           "name": "5 empanadas",
@@ -351,91 +381,107 @@
         },
         {
           "name": "Basket of Fries",
-          "price": 5.99
+          "price": 5.99,
+          "sub": false
         },
         {
           "name": "Onion Rings Basket",
-          "price": 6.99
+          "price": 6.99,
+          "sub": false
         }
-      ]
+      ],
+      "id": "starters",
+      "img": "images/fried-pickles.jpg",
+      "imgAlt": "Fried pickle spears"
     },
     {
-      "id": "sides",
       "title": "Sides",
-      "img": "images/mac-cheese.jpg",
-      "imgAlt": "Macaroni and cheese",
       "items": [
         {
           "name": "Collard Greens",
-          "price": 3.99
+          "price": 3.99,
+          "sub": false
         },
         {
           "name": "Macaroni & Cheese",
-          "price": 3.99
+          "price": 3.99,
+          "sub": false
         },
         {
           "name": "Baked Beans",
-          "price": 3.99
+          "price": 3.99,
+          "sub": false
         },
         {
           "name": "Yellow Rice",
-          "price": 3.99
+          "price": 3.99,
+          "sub": false
         },
         {
           "name": "Potato Salad",
-          "price": 3.5
+          "price": 3.5,
+          "sub": false
         },
         {
           "name": "Fries",
-          "price": 3.25
+          "price": 3.25,
+          "sub": false
         },
         {
           "name": "Onion Rings",
-          "price": 3.5
+          "price": 3.5,
+          "sub": false
         }
-      ]
+      ],
+      "id": "sides",
+      "img": "images/mac-cheese.jpg",
+      "imgAlt": "Macaroni and cheese"
     },
     {
-      "id": "kids",
       "title": "Kids Meals",
-      "nav": "Kids",
       "items": [
         {
           "name": "2 Chicken Strips",
           "detail": "with fries and a drink",
-          "price": 9.99
+          "price": 9.99,
+          "sub": false
         },
         {
           "name": "Kids Burger",
           "detail": "with fries and a drink",
-          "price": 10.99
+          "price": 10.99,
+          "sub": false
         }
-      ]
+      ],
+      "id": "kids",
+      "nav": "Kids"
     },
     {
-      "id": "sweets",
       "title": "Something Sweet",
-      "nav": "Sweets",
       "items": [
         {
           "name": "Cheesecake",
-          "price": 7.49
+          "price": 7.49,
+          "sub": false
         },
         {
           "name": "Doughnut Holes",
           "detail": "7, with cinnamon sugar and caramel sauce",
-          "price": 5.99
+          "price": 5.99,
+          "sub": false
         }
-      ]
+      ],
+      "id": "sweets",
+      "nav": "Sweets"
     },
     {
-      "id": "soft-drinks",
       "title": "Drinks",
       "items": [
         {
           "name": "Fountain Drink",
           "detail": "small, 12 oz",
-          "price": 2.29
+          "price": 2.29,
+          "sub": false
         },
         {
           "name": "Large",
@@ -444,13 +490,15 @@
         },
         {
           "name": "Bottled Water",
-          "price": 2
+          "price": 2,
+          "sub": false
         }
       ],
       "plain": [
         "Sweet tea",
         "Lemonade"
-      ]
+      ],
+      "id": "soft-drinks"
     }
   ]
 }
