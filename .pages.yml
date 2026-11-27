@@ -68,6 +68,7 @@ content:
                 type: number
                 options:
                   min: 0
+                  step: 0.01  # without this the browser only accepts whole dollars and blocks Save
               - name: sub
                 label: Tuck under the item above
                 description: Turn on for a combo, size or add-on that belongs to the item above it.
@@ -134,6 +135,7 @@ content:
             type: number
             options:
               min: 0
+              step: 0.01
           - name: detail
             label: What is in it
             type: text
@@ -157,6 +159,7 @@ content:
             type: number
             options:
               min: 0
+              step: 0.01
       - name: cocktailImg
         type: string
         hidden: true
