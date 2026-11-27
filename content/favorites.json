@@ -47,6 +47,10 @@
       "mentions": 20,
       "img": "images/collard-greens.jpg",
       "alt": "A serving of collard greens"
+    },
+    {
+      "name": "Lindsy Famous Banana Pudding ",
+      "price": "7.00"
     }
   ]
 }
