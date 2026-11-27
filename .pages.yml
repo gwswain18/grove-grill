@@ -21,6 +21,12 @@ media:
     output: /images/visitors
     extensions: [jpg, jpeg, png, webp]
     rename: safe
+  - name: dishes
+    label: Home page favorite photos
+    input: images/favorites
+    output: /images/favorites
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
 
 content:
   # ------------------------------------------------------------------ Food menu
@@ -204,11 +210,15 @@ content:
             description: "For example: House sauce"
             type: string
           - name: img
-            type: string
-            hidden: true
+            label: Photo (optional)
+            description: The card shows the middle of the photo, so keep the dish in the center.
+            type: image
+            options:
+              media: dishes
           - name: alt
+            label: What the picture shows
+            description: "One short sentence, read aloud to visitors who cannot see the picture."
             type: string
-            hidden: true
 
   # ------------------------------------------------------------------ Events
   - name: events
