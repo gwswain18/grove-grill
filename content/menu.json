@@ -61,7 +61,7 @@
         }
       ],
       "id": "ribs",
-      "img": "images/ribs-bones.jpg",
+      "img": "/images/menu/ribs-bones.jpg",
       "imgAlt": "Rib bones glazed with barbecue sauce"
     },
     {
@@ -119,7 +119,7 @@
         }
       ],
       "id": "bbq-plates",
-      "img": "images/chicken-plate.jpg",
+      "img": "/images/menu/chicken-plate.jpg",
       "imgAlt": "Chicken leg quarter with mac and cheese and yellow rice"
     },
     {
@@ -235,7 +235,7 @@
         }
       ],
       "id": "seafood",
-      "img": "images/catfish-shrimp-rings.jpg",
+      "img": "/images/menu/catfish-shrimp-rings.jpg",
       "imgAlt": "Fried catfish and shrimp with onion rings"
     },
     {
@@ -294,7 +294,7 @@
       "footnote": "Extra Raspberry Heat sauce or blue cheese: 50¢ each.",
       "id": "wings",
       "nav": "Wings",
-      "img": "images/wings-fries.jpg",
+      "img": "/images/menu/wings-fries.jpg",
       "imgAlt": "Sauced wings with seasoned fries"
     },
     {
@@ -350,7 +350,7 @@
         }
       ],
       "id": "burgers",
-      "img": "images/burger.jpg",
+      "img": "/images/menu/burger.jpg",
       "imgAlt": "Cheeseburger with lettuce, tomato and pickles"
     },
     {
@@ -391,7 +391,7 @@
         }
       ],
       "id": "starters",
-      "img": "images/fried-pickles.jpg",
+      "img": "/images/menu/fried-pickles.jpg",
       "imgAlt": "Fried pickle spears"
     },
     {
@@ -434,7 +434,7 @@
         }
       ],
       "id": "sides",
-      "img": "images/mac-cheese.jpg",
+      "img": "/images/menu/mac-cheese.jpg",
       "imgAlt": "Macaroni and cheese"
     },
     {

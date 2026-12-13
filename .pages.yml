@@ -27,6 +27,12 @@ media:
     output: /images/favorites
     extensions: [jpg, jpeg, png, webp]
     rename: safe
+  - name: menu
+    label: Menu section photos
+    input: images/menu
+    output: /images/menu
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
 
 content:
   # ------------------------------------------------------------------ Food menu
@@ -51,6 +57,16 @@ content:
             required: true
           - name: note
             label: Line under the section name (optional)
+            type: string
+          - name: img
+            label: Section photo (optional)
+            description: One photo across the top of this section. The menu shows a wide strip from the middle of the photo, so keep the food in the center.
+            type: image
+            options:
+              media: menu
+          - name: imgAlt
+            label: What the picture shows
+            description: "One short sentence, read aloud to visitors who cannot see the picture."
             type: string
           - name: items
             label: Items
@@ -99,12 +115,6 @@ content:
             type: string
             hidden: true
           - name: nav
-            type: string
-            hidden: true
-          - name: img
-            type: string
-            hidden: true
-          - name: imgAlt
             type: string
             hidden: true
 
