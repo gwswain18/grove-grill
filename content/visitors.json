@@ -1,7 +1,10 @@
 {
   "visitors": [
     {
-      "img": "/images/visitors/1225.jpg"
+      "img": "/images/visitors/1225.jpg",
+      "name": "Myron Jewell ",
+      "note": "Comedian ",
+      "when": "November 2026"
     }
   ]
 }
