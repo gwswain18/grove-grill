@@ -469,6 +469,11 @@
           "detail": "7, with cinnamon sugar and caramel sauce",
           "price": 5.99,
           "sub": false
+        },
+        {
+          "name": "Lindsy Famous Banana Pudding ",
+          "price": 7.49,
+          "sub": false
         }
       ],
       "id": "sweets",
