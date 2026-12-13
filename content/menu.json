@@ -3,6 +3,8 @@
     {
       "title": "Ribs",
       "note": "The reason most folks walk in the door.",
+      "img": "/images/menu/ribs-bones.jpg",
+      "imgAlt": "Rib bones glazed with barbecue sauce",
       "items": [
         {
           "name": "4-Bone Ribs",
@@ -60,12 +62,12 @@
           "sub": false
         }
       ],
-      "id": "ribs",
-      "img": "/images/menu/ribs-bones.jpg",
-      "imgAlt": "Rib bones glazed with barbecue sauce"
+      "id": "ribs"
     },
     {
       "title": "BBQ Plates",
+      "img": "/images/menu/chicken-plate.jpg",
+      "imgAlt": "Chicken leg quarter with mac and cheese and yellow rice",
       "items": [
         {
           "name": "Pork Steak",
@@ -118,9 +120,7 @@
           "sub": false
         }
       ],
-      "id": "bbq-plates",
-      "img": "/images/menu/chicken-plate.jpg",
-      "imgAlt": "Chicken leg quarter with mac and cheese and yellow rice"
+      "id": "bbq-plates"
     },
     {
       "title": "Sandwiches",
@@ -166,6 +166,8 @@
     },
     {
       "title": "Seafood",
+      "img": "/images/menu/catfish-shrimp-rings.jpg",
+      "imgAlt": "Fried catfish and shrimp with onion rings",
       "items": [
         {
           "name": "2 Catfish",
@@ -234,12 +236,12 @@
           "sub": false
         }
       ],
-      "id": "seafood",
-      "img": "/images/menu/catfish-shrimp-rings.jpg",
-      "imgAlt": "Fried catfish and shrimp with onion rings"
+      "id": "seafood"
     },
     {
       "title": "Wings & Chicken Strips",
+      "img": "/images/menu/wings-fries.jpg",
+      "imgAlt": "Sauced wings with seasoned fries",
       "items": [
         {
           "name": "5 Wings",
@@ -293,12 +295,12 @@
       ],
       "footnote": "Extra Raspberry Heat sauce or blue cheese: 50¢ each.",
       "id": "wings",
-      "nav": "Wings",
-      "img": "/images/menu/wings-fries.jpg",
-      "imgAlt": "Sauced wings with seasoned fries"
+      "nav": "Wings"
     },
     {
       "title": "Burgers",
+      "img": "/images/menu/burger.jpg",
+      "imgAlt": "Cheeseburger with lettuce, tomato and pickles",
       "items": [
         {
           "name": "Standard Double Burger",
@@ -349,12 +351,12 @@
           "sub": true
         }
       ],
-      "id": "burgers",
-      "img": "/images/menu/burger.jpg",
-      "imgAlt": "Cheeseburger with lettuce, tomato and pickles"
+      "id": "burgers"
     },
     {
       "title": "Starters",
+      "img": "/images/menu/fried-pickles.jpg",
+      "imgAlt": "Fried pickle spears",
       "items": [
         {
           "name": "Fried Pickle Spears",
@@ -390,12 +392,12 @@
           "sub": false
         }
       ],
-      "id": "starters",
-      "img": "/images/menu/fried-pickles.jpg",
-      "imgAlt": "Fried pickle spears"
+      "id": "starters"
     },
     {
       "title": "Sides",
+      "img": "/images/menu/mac-cheese.jpg",
+      "imgAlt": "Macaroni and cheese",
       "items": [
         {
           "name": "Collard Greens",
@@ -433,9 +435,7 @@
           "sub": false
         }
       ],
-      "id": "sides",
-      "img": "/images/menu/mac-cheese.jpg",
-      "imgAlt": "Macaroni and cheese"
+      "id": "sides"
     },
     {
       "title": "Kids Meals",
@@ -458,6 +458,7 @@
     },
     {
       "title": "Something Sweet",
+      "img": "/images/menu/3584325536307370219.jpeg",
       "items": [
         {
           "name": "Cheesecake",
