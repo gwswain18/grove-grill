@@ -47,6 +47,11 @@
       "mentions": 20,
       "img": "/images/favorites/collard-greens.jpg",
       "alt": "A serving of collard greens"
+    },
+    {
+      "name": "Lindsy's Famous Banana Pudding",
+      "price": "$7.49",
+      "img": "/images/favorites/1485.jpeg"
     }
   ]
 }
