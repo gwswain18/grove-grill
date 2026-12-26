@@ -64,10 +64,11 @@ window.GROVE = {
     { src: "images/hero-ribs.jpg", tall: "images/hero-tips-tall.jpg", alt: "Rib tips and racks of ribs on the grill", caption: "Fresh off the grill", pan: "left" }
   ],
 
-  // From the Google listing, November 2026. Typed in by hand: it does not update on its own.
+  // From the Google listing. Typed in by hand: it does not update on its own.
+  // Score and count checked 2026-12-26; the dish mentions and quote are from November 2026.
   rating: {
     score: "5.0",
-    count: 333,
+    count: 370,
     mentions: [
       { dish: "Ribs", count: 63 },
       { dish: "Shrimp po' boy", count: 22 },
@@ -97,7 +98,7 @@ window.GROVE = {
     title: "The Grove Grill Anthem",
     src: "audio/the-grove-grill-anthem.mp3",
     seconds: 139,
-    autoplay: true
+    autoplay: false
   },
 
   gallery: [

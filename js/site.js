@@ -138,7 +138,7 @@
                 '<span class="music-toggle__text" data-music-verb>Play music</span></button>'
             : "") +
           '<span class="open-chip" data-open-chip></span>' +
-          '<button type="button" class="btn btn--gold btn--small" data-order>Order online</button>' +
+          '<button type="button" class="btn btn--gold btn--small" data-order>Call to order</button>' +
         "</div>" +
         '<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>' +
       "</div></header>";

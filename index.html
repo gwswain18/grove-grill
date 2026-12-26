@@ -8,11 +8,28 @@
   <!-- Draft only: remove this line at launch so search engines can list the site. -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#17100a">
+  <!-- The icon in the browser tab and on a phone's home screen (made by tools/make-icons.js). -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
+  <!-- What shows when the link is texted or posted. These need the full web address, so change
+       "new." to the main address here when the site moves to it. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Grove Grill &amp; Sports Bar">
+  <meta property="og:title" content="The Grove Grill &amp; Sports Bar | BBQ, Burgers &amp; Po' Boys in Oak Grove, KY">
+  <meta property="og:description" content="Ribs off the grill, fried catfish, shrimp po' boys and soul food sides, with cold drinks and the game on every screen. 15153 Fort Campbell Blvd, Oak Grove, KY.">
+  <meta property="og:url" content="https://new.thegrovegrillandsportsbar.com/">
+  <meta property="og:image" content="https://new.thegrovegrillandsportsbar.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Grove Grill &amp; Sports Bar sign over racks of ribs on the smoker">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
   <!-- Bump the ?v= number whenever the CSS or scripts change, so phones fetch the new copy. -->
-  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/styles.css?v=6">
   <!-- The restaurant facts for search engines (name, address, hours) are added by js/site.js
        from the same hours the page shows, so they always match what the owner has set. -->
 </head>
@@ -41,7 +58,7 @@
         <div class="hero__foot">
           <a class="rating-pill" style="margin-top:0" data-reviews target="_blank" rel="noopener">
             <span class="stars" aria-hidden="true">★★★★★</span>
-            <span><span data-rating-score>5.0</span> from <span data-rating-count>333</span> Google reviews</span>
+            <span><span data-rating-score>5.0</span> from <span data-rating-count>370</span> Google reviews</span>
           </a>
           <div class="hero__controls">
             <span class="hero__caption" data-hero-caption aria-live="off"></span>
@@ -233,6 +250,7 @@
             <label for="vip-phone">Mobile, for text deals (optional)</label>
             <input id="vip-phone" name="phone" type="tel" autocomplete="tel">
           </div>
+          <p class="form__fine">By joining, you agree to get emails from The Grove Grill &amp; Sports Bar, and text messages too if you add a mobile number. About two messages a month. Message and data rates may apply. To stop, reply STOP to a text or tell us any time. You don't need to join to buy anything.</p>
           <button class="btn btn--red" type="submit">Join the VIP Club</button>
           <p class="form__error" role="alert" hidden>That didn't go through. Please try again, or call us at <a data-phone></a>.</p>
           <p class="form__fine" data-form-preview>Preview form. Sign-ups are not being collected yet.</p>
@@ -251,7 +269,7 @@
         <div class="score reveal">
           <span class="score__num" data-rating-score>5.0</span>
           <span class="stars" aria-hidden="true">★★★★★</span>
-          <span class="score__count"><span data-rating-count>333</span> Google reviews</span>
+          <span class="score__count"><span data-rating-count>370</span> Google reviews</span>
         </div>
         <div class="reviews__body reveal">
           <p class="script">Word around town</p>
@@ -331,7 +349,7 @@
 
   <div id="site-footer"></div>
 
-  <script src="data/site-data.js?v=5"></script>
-  <script src="js/site.js?v=5"></script>
+  <script src="data/site-data.js?v=6"></script>
+  <script src="js/site.js?v=6"></script>
 </body>
 </html>
