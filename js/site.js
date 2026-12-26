@@ -820,15 +820,74 @@
       if (flyerBox && (e.target.closest("[data-close-flyer]") || e.target === flyerBox)) flyerBox.close();
     });
 
-    // The forms are a working demo only: nothing is sent anywhere until a form service is connected.
+    // The VIP and catering forms. A form with an address in data/site-data.js is posted to the form
+    // service, which emails it to the restaurant. A form with no address yet is a preview only.
     document.addEventListener("submit", function (e) {
-      var form = e.target.closest && e.target.closest("[data-demo-form]");
+      var form = e.target.closest && e.target.closest("[data-form]");
       if (!form) return;
       e.preventDefault();
+      if (form.classList.contains("is-sending")) return;
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      form.classList.add("is-sent");
-      var done = $(".form__done", form);
-      if (done) { done.setAttribute("tabindex", "-1"); done.focus(); }
+
+      var thanks = function () {
+        form.classList.add("is-sent");
+        var done = $(".form__done", form);
+        if (done) { done.setAttribute("tabindex", "-1"); done.focus(); }
+      };
+      var url = formUrl(form);
+      if (!url) { thanks(); return; }
+
+      // A very old browser: hand the form over the ordinary way and let the service show its own page.
+      if (!window.fetch || !window.FormData) { form.action = url; form.method = "POST"; form.submit(); return; }
+
+      var button = $('button[type="submit"]', form);
+      var label = button ? button.textContent : "";
+      var problem = $(".form__error", form);
+      var busy = function (on) {
+        form.classList.toggle("is-sending", on);
+        if (button) { button.disabled = on; button.textContent = on ? "Sending…" : label; }
+      };
+      // Give up after 20 seconds so nobody is left staring at "Sending…".
+      var stop = window.AbortController ? new AbortController() : null;
+      var timer = stop ? setTimeout(function () { stop.abort(); }, 20000) : 0;
+
+      if (problem) problem.hidden = true;
+      busy(true);
+      fetch(url, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+        signal: stop ? stop.signal : undefined
+      }).then(function (res) {
+        if (!res.ok && window.console) console.error("The form service answered " + res.status);
+        return res.ok;
+      }, function (err) {
+        if (window.console) console.error("The form could not reach the form service", err);
+        return false;
+      }).then(function (sent) {
+        clearTimeout(timer);
+        busy(false);
+        // Only say "sent" when the service confirmed it. Otherwise keep what they typed and
+        // point them to the phone, so an inquiry is never lost without the guest knowing.
+        if (sent) thanks(); else if (problem) problem.hidden = false;
+      });
+    });
+  }
+
+  /* ---------- The VIP and catering forms ---------- */
+
+  // The address a form sends to, or "" while it is not connected.
+  function formUrl(form) {
+    var url = (G.forms || {})[form.getAttribute("data-form")];
+    url = typeof url === "string" ? url.trim() : "";
+    return /^https:\/\//i.test(url) ? url : "";
+  }
+
+  // The "preview: nothing is sent" notes only belong on a form that is not connected yet.
+  function setUpForms() {
+    $$("[data-form]").forEach(function (form) {
+      var live = !!formUrl(form);
+      $$("[data-form-preview]", form).forEach(function (el) { el.hidden = live; });
     });
   }
 
@@ -855,6 +914,7 @@
     liveReviews();
     heroSlideshow();
     renderMenu();
+    setUpForms();
     markCurrent();
     if (musicPaint) musicPaint();
 

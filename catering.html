@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
   <div id="site-header"></div>
@@ -93,7 +93,10 @@
           <p>Rather talk it through? Call <a data-phone style="color:var(--gold-300);font-weight:600"></a>.</p>
         </div>
 
-        <form class="form reveal" data-demo-form novalidate>
+        <form class="form reveal" data-form="catering" novalidate>
+          <input type="hidden" name="subject" value="Catering inquiry from the website">
+          <!-- Left empty by people. Junk-mail robots fill it in, and the form service then drops the message. -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="form__row">
             <div class="field">
               <label for="c-name">Your name</label>
@@ -133,10 +136,11 @@
             <textarea id="c-notes" name="notes" placeholder="Favorite dishes, start time, the team you're rooting for"></textarea>
           </div>
           <button class="btn btn--red" type="submit">Send inquiry</button>
-          <p class="form__fine">Preview form. Inquiries are not being collected yet.</p>
+          <p class="form__error" role="alert" hidden>That didn't go through. Please try again, or call us at <a data-phone></a>.</p>
+          <p class="form__fine" data-form-preview>Preview form. Inquiries are not being collected yet.</p>
           <div class="form__done">
             <strong>Got it. We'll be in touch.</strong>
-            <span>(Preview only: nothing was sent.)</span>
+            <span data-form-preview>(Preview only: nothing was sent.)</span>
           </div>
         </form>
       </div>
@@ -145,7 +149,7 @@
 
   <div id="site-footer"></div>
 
-  <script src="data/site-data.js?v=4"></script>
-  <script src="js/site.js?v=4"></script>
+  <script src="data/site-data.js?v=5"></script>
+  <script src="js/site.js?v=5"></script>
 </body>
 </html>

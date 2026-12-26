@@ -658,6 +658,12 @@ button { font: inherit; color: inherit; }
 .field textarea { min-height: 110px; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--green-700); box-shadow: 0 0 0 3px rgba(29, 71, 50, 0.2); }
 .form__fine { font-size: 0.86rem; color: var(--ink-soft); }
+.form__error {
+  padding: 10px 12px; border: 2px solid var(--red-600); border-radius: 6px;
+  background: #fbeceb; color: var(--red-800); font-weight: 600;
+}
+.form__error a { color: inherit; white-space: nowrap; }
+.form button[disabled] { opacity: 0.7; cursor: progress; }
 .form__done { display: none; gap: 8px; text-align: center; padding-block: 18px; }
 .form__done strong { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; color: var(--green-700); }
 .form.is-sent > :not(.form__done) { display: none; }

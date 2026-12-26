@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
   <!-- Bump the ?v= number whenever the CSS or scripts change, so phones fetch the new copy. -->
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=5">
   <!-- The restaurant facts for search engines (name, address, hours) are added by js/site.js
        from the same hours the page shows, so they always match what the owner has set. -->
 </head>
@@ -206,7 +206,10 @@
             <li>A birthday surprise from the kitchen</li>
           </ul>
         </div>
-        <form class="form reveal" data-demo-form novalidate>
+        <form class="form reveal" data-form="vip" novalidate>
+          <input type="hidden" name="subject" value="VIP Club sign-up from the website">
+          <!-- Left empty by people. Junk-mail robots fill it in, and the form service then drops the message. -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="form__row">
             <div class="field">
               <label for="vip-name">First name</label>
@@ -231,10 +234,11 @@
             <input id="vip-phone" name="phone" type="tel" autocomplete="tel">
           </div>
           <button class="btn btn--red" type="submit">Join the VIP Club</button>
-          <p class="form__fine">Preview form. Sign-ups are not being collected yet.</p>
+          <p class="form__error" role="alert" hidden>That didn't go through. Please try again, or call us at <a data-phone></a>.</p>
+          <p class="form__fine" data-form-preview>Preview form. Sign-ups are not being collected yet.</p>
           <div class="form__done">
             <strong>You're on the list.</strong>
-            <span>See you at The Grove. (Preview only: nothing was sent.)</span>
+            <span>See you at The Grove.<span data-form-preview> (Preview only: nothing was sent.)</span></span>
           </div>
         </form>
       </div>
@@ -327,7 +331,7 @@
 
   <div id="site-footer"></div>
 
-  <script src="data/site-data.js?v=4"></script>
-  <script src="js/site.js?v=4"></script>
+  <script src="data/site-data.js?v=5"></script>
+  <script src="js/site.js?v=5"></script>
 </body>
 </html>

@@ -34,6 +34,15 @@ window.GROVE = {
   // (the part after "featurable-") and the reviews section shows the live widget.
   reviewsWidgetId: "",
 
+  // Where the two forms send. The site has no server, so a form service (Formspree) receives each
+  // one and emails it to the restaurant. Paste each form's address from the Formspree dashboard,
+  // for example "https://formspree.io/f/abcd1234". While an address is empty, that form is a
+  // preview: it shows the thank-you message and sends nothing.
+  forms: {
+    vip: "https://formspree.io/f/xzegykbv",
+    catering: "https://formspree.io/f/xpprkozk"
+  },
+
   instagram: "https://www.instagram.com/thegrovegrillandsports/",
   facebook: "",
 
