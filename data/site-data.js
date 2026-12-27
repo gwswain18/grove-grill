@@ -12,7 +12,7 @@
 */
 window.GROVE = {
   // Shows the "preview draft" ribbon at the top of every page. Set to false at launch.
-  draft: true,
+  draft: false,
 
   name: "The Grove Grill & Sports Bar",
   phone: "(270) 605-9010",
