@@ -419,24 +419,95 @@
 
   /* ---------- Live Google reviews (optional) ---------- */
 
-  // With reviewsWidgetId set in data/site-data.js, the reviews section shows the live widget.
-  // The widget's own script fills the box, so it is loaded again each time the box is rebuilt.
+  // With reviewsWidgetId set in data/site-data.js, the reviews section shows the live widget
+  // (made at featurable.com) and the star score and review count on the page follow Google.
+  var REVIEW_FEED = "https://api.featurable.com/v2/widgets/";
+  var reviewAsked = null;   // { id, promise }: one request, shared by the two functions below
+  var reviewWatch = null;
+
+  function reviewsId() { return String(G.reviewsWidgetId || "").replace(/^featurable-/, "").trim(); }
+
+  // Asks the widget's own small data feed two things: is the widget showing the restaurant's
+  // reviews, and what are Google's current score and count. A new widget shows made-up
+  // "[EXAMPLE REVIEW]" samples until a location is attached to it, and those must never reach
+  // the page, so the answer is null unless the feed says the reviews are real. A real answer is
+  // kept for the rest of the visit so each page does not ask again.
+  function reviewInfo() {
+    var id = reviewsId();
+    if (!id || !window.fetch) return Promise.resolve(null);
+    if (reviewAsked && reviewAsked.id === id) return reviewAsked.promise;
+    var kept = null;
+    try { kept = JSON.parse(sessionStorage.getItem("grove-reviews") || "null"); } catch (e) {}
+    var promise = (kept && kept.id === id) ? Promise.resolve(kept) :
+      fetch(REVIEW_FEED + encodeURIComponent(id), { headers: { Accept: "application/json" } })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          var w = data && data.widget;
+          if (!w || w.isExampleReviews !== false || !(w.reviews || []).length) return null;
+          var sum = w.gbpLocationSummary || {};
+          var info = { id: id, score: Number(sum.rating) || 0, count: Number(sum.reviewsCount) || 0 };
+          try { sessionStorage.setItem("grove-reviews", JSON.stringify(info)); } catch (e) {}
+          return info;
+        })
+        .catch(function () { return null; });
+    reviewAsked = { id: id, promise: promise };
+    return promise;
+  }
+
   function liveReviews() {
     var box = $("[data-live-reviews]");
     if (!box) return;
-    var id = String(G.reviewsWidgetId || "").replace(/^featurable-/, "").trim();
-    box.hidden = !id;
-    if (!id) { box.innerHTML = ""; return; }
+    box.hidden = true;
+    box.innerHTML = "";
+    if (reviewWatch) { reviewWatch.disconnect(); reviewWatch = null; }
+    var id = reviewsId();
+    if (!id) return;
 
-    box.innerHTML = '<p class="label" style="margin-bottom:14px">Latest Google reviews</p>' +
-      '<div id="featurable-' + esc(id) + '" data-featurable-async></div>';
-    var old = document.getElementById("review-widget-script");
-    if (old && old.parentNode) old.parentNode.removeChild(old);
-    var s = document.createElement("script");
-    s.id = "review-widget-script";
-    s.src = "https://featurable.com/assets/bundle.js";
-    s.defer = true;
-    document.body.appendChild(s);
+    var start = function () {
+      // Its script is already here from an earlier page of this visit: ask it to fill the new box.
+      if (typeof window.featurable_widgets_all === "function") {
+        try { window.featurable_widgets_all(); return; } catch (e) { /* fall through and load it afresh */ }
+      }
+      $$("#review-widget-script, script[data-featurable-loader]").forEach(function (el) {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      });
+      var s = document.createElement("script");
+      s.id = "review-widget-script";
+      s.src = "https://cdn.featurable.com/widget/v2/embed.js";
+      s.defer = true;
+      s.charset = "UTF-8";
+      document.body.appendChild(s);
+    };
+
+    reviewInfo().then(function (info) {
+      // Samples, feed unreachable, or the visitor has already moved to another page.
+      if (!info || !document.body.contains(box)) return;
+      // This is the box from the widget's Embed button, built here so the ID lives in one place.
+      box.innerHTML = '<div id="featurable-' + esc(id) + '" data-featurable-async></div>';
+      box.hidden = false;
+      // The widget's script is large (about 380 KB), so it is only fetched once the visitor is
+      // getting close to the reviews.
+      if (!("IntersectionObserver" in window)) { start(); return; }
+      reviewWatch = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        reviewWatch.disconnect(); reviewWatch = null;
+        start();
+      }, { rootMargin: "900px 0px" });
+      reviewWatch.observe(box);
+    });
+  }
+
+  // The score and count shown on the page ("5.0 from 370 Google reviews") start as the numbers
+  // typed into data/site-data.js. This swaps in Google's current ones. If the feed has no real
+  // answer, the typed-in numbers stay.
+  function liveRating() {
+    reviewInfo().then(function (info) {
+      if (!info || !(info.count > 0) || !(info.score > 0)) return;
+      G.rating.score = info.score.toFixed(1);
+      G.rating.count = info.count;
+      $$("[data-rating-score]").forEach(function (el) { el.textContent = G.rating.score; });
+      $$("[data-rating-count]").forEach(function (el) { el.textContent = G.rating.count; });
+    });
   }
 
   /* ---------- Facts for search engines ---------- */
@@ -912,6 +983,7 @@
     renderEvents();
     renderVisitors();
     liveReviews();
+    liveRating();
     heroSlideshow();
     renderMenu();
     setUpForms();

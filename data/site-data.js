@@ -32,7 +32,7 @@ window.GROVE = {
 
   // Live Google reviews. Paste the widget ID from the review widget's Embed screen
   // (the part after "featurable-") and the reviews section shows the live widget.
-  reviewsWidgetId: "",
+  reviewsWidgetId: "c5c69151-098e-40be-af46-2ab70ed3d010",
 
   // Where the two forms send. The site has no server, so a form service (Formspree) receives each
   // one and emails it to the restaurant. Paste each form's address from the Formspree dashboard,
