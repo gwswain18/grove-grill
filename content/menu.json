@@ -372,7 +372,7 @@
         },
         {
           "name": "Empanadas",
-          "detail": "3",
+          "detail": "3, only available Saturday and Sunday",
           "price": 12,
           "sub": false
         },
@@ -473,6 +473,7 @@
         },
         {
           "name": "Lindsy's Famous Banana Pudding ",
+          "detail": "only available Saturday and Sunday",
           "price": 7.49,
           "sub": false
         }
