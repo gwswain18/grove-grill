@@ -415,6 +415,20 @@
         "<figcaption>" + (v.name ? '<span class="snap__name">' + esc(v.name) + "</span>" : "") +
           (note ? '<span class="snap__note">' + esc(note) + "</span>" : "") + "</figcaption></figure>";
     }).join("");
+
+    // Each frame takes the shape of its own photo (see .wall in the stylesheet), so the whole
+    // picture shows and nobody is cropped out of a wide group shot. Only very tall or very wide
+    // photos are held to a limit, and those are trimmed a little.
+    $$(".snap__photo img", box).forEach(function (img) {
+      function fit() {
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        var ratio = Math.min(2.2, Math.max(0.56, img.naturalWidth / img.naturalHeight));
+        var snap = img.parentNode && img.parentNode.parentNode;
+        if (snap && snap.style) snap.style.setProperty("--snap-ratio", ratio.toFixed(3));
+      }
+      if (img.complete) fit();
+      img.addEventListener("load", fit);
+    });
   }
 
   /* ---------- Live Google reviews (optional) ---------- */

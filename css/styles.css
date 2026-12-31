@@ -595,18 +595,25 @@ button { font: inherit; color: inherit; }
 
 [hidden] { display: none !important; }
 
-/* Four to a row, centered, so one or two photos still look deliberate. */
-.wall { --wall-gap: clamp(18px, 2.8vw, 34px); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--wall-gap); }
-.wall .snap { flex: 0 0 calc((100% - 3 * var(--wall-gap)) / 4); min-width: 0; }
+/* Every photo is shown at the same height and in its own shape, so a wide group shot gets a wide
+   frame and nobody is cropped out. js/site.js sets --snap-ratio (width / height) from each photo
+   once it has loaded; until then a frame is 4:5. Rows are centered, so one or two photos still
+   look deliberate. */
+.wall {
+  --wall-gap: clamp(18px, 2.8vw, 34px); --snap-h: clamp(215px, 25vw, 330px); --snap-pad: 10px;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: var(--wall-gap);
+}
+.wall .snap { flex: 0 0 auto; min-width: 0; width: min(100%, calc(var(--snap-h) * var(--snap-ratio, 0.8) + 2 * var(--snap-pad))); }
 /* Each photo sits in a cream frame, pinned up slightly crooked like a snapshot on the wall. */
 .snap {
-  margin: 0; background: var(--cream-50); color: var(--ink); padding: 10px 10px 14px; border-radius: 4px;
+  margin: 0; background: var(--cream-50); color: var(--ink); padding: var(--snap-pad, 10px) var(--snap-pad, 10px) 14px; border-radius: 4px;
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45); transform: rotate(-1.6deg);
 }
 .snap:nth-child(even) { transform: rotate(1.4deg); }
 .snap:nth-child(3n) { transform: rotate(-0.5deg); }
-.snap__photo { display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; background: var(--walnut-800); overflow: hidden; cursor: zoom-in; }
-.snap__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.snap__photo { display: block; width: 100%; aspect-ratio: var(--snap-ratio, 0.8); padding: 0; border: 0; background: var(--walnut-800); overflow: hidden; cursor: zoom-in; }
+/* Only a very tall or very wide photo is trimmed at all; a tall one keeps its upper part, where the faces are. */
+.snap__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transition: transform 0.4s ease; }
 .snap__photo:hover img { transform: scale(1.04); }
 .snap figcaption { display: grid; gap: 2px; padding-top: 10px; text-align: center; }
 .snap__name { font-family: var(--font-script); font-size: 1.55rem; line-height: 1.1; color: var(--red-600); }
@@ -617,8 +624,7 @@ button { font: inherit; color: inherit; }
 }
 .snap--empty .snap__name, .snap--empty .snap__note { opacity: 0.6; }
 .section-head .board__tag { color: var(--cream-200); border-color: var(--cream-200); }
-@media (max-width: 900px) { .wall .snap { flex-basis: calc((100% - var(--wall-gap)) / 2); } }
-@media (max-width: 420px) { .wall { --wall-gap: 14px; } .snap { padding: 7px 7px 10px; } .snap__name { font-size: 1.3rem; } }
+@media (max-width: 420px) { .wall { --wall-gap: 14px; --snap-pad: 7px; } .snap { padding-bottom: 10px; } .snap__name { font-size: 1.3rem; } }
 
 .lightbox { padding: 0; border: 0; background: transparent; max-width: min(92vw, 900px); max-height: 94vh; overflow: visible; }
 .lightbox::backdrop { background: rgba(15, 10, 6, 0.9); }
