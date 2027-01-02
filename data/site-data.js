@@ -15,6 +15,10 @@ window.GROVE = {
   draft: false,
 
   name: "The Grove Grill & Sports Bar",
+  // The site's own full web address, with no slash at the end. Search engines are told this is
+  // the official address. It is also written out in sitemap.xml, robots.txt and the "canonical"
+  // and "og:" lines at the top of each page, so change all of those together.
+  siteUrl: "https://thegrovegrillandsportsbar.com",
   phone: "(270) 605-9010",
   phoneHref: "tel:+12706059010",
   address: {

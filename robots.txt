@@ -1,0 +1,5 @@
+# Search engines are welcome to read the whole site.
+User-agent: *
+Allow: /
+
+Sitemap: https://thegrovegrillandsportsbar.com/sitemap.xml

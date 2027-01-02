@@ -550,6 +550,17 @@
         return { "@type": "OpeningHoursSpecification", dayOfWeek: d.day, opens: d.open, closes: d.close };
       });
     }
+    // The website, a picture and the menu page, so a search result can link straight to them.
+    var site = String(G.siteUrl || "").replace(/\/+$/, "");
+    if (site) {
+      data["@id"] = site + "/#restaurant";
+      data.url = site + "/";
+      data.image = [site + "/images/share.jpg"];
+      data.menu = site + "/menu.html";
+      data.hasMenu = site + "/menu.html";
+    }
+    var social = [G.instagram, G.facebook].filter(Boolean);
+    if (social.length) data.sameAs = social;
     var tag = document.getElementById("restaurant-facts");
     if (!tag) {
       tag = document.createElement("script");
@@ -1074,6 +1085,10 @@
       var desc = next.querySelector('meta[name="description"]');
       var mine = $('meta[name="description"]');
       if (desc && mine) mine.setAttribute("content", desc.getAttribute("content"));
+      // The page's official address moves with it (a phone's Share button can read this).
+      var canon = next.querySelector('link[rel="canonical"]');
+      var myCanon = $('link[rel="canonical"]');
+      if (canon && myCanon) myCanon.setAttribute("href", canon.getAttribute("href"));
 
       if (addToHistory) history.pushState(null, "", url.href);
       shownPage = pageKey(url);
